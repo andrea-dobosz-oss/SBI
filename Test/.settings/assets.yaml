@@ -15,5 +15,25 @@ resources:
     resources: 
   - name: Tests
     resources: 
+      - name: UI-login.recdata
+      - name: UI-login.recsession
+        type: com.ibm.rational.test.lt.recsession
+        dependencies: 
+          - path: /Test/Tests/UI-login.recdata
+            type: recsessionRecdata
+      - name: UI-login.testsuite
+        type: com.ibm.rational.test.lt.test
+        version: 11.0.8.0
+        properties: 
+          features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.mobileweb'
+          type: com.ibm.rational.test.lt.lttest
+          uid: A1F1807A00857DF0EC9AB56234313730
+        dependencies: 
+          - path: /Test/Tests/UI-login.recsession
+            type: testRecsession
+          - path: /Test/b_10_244_20_250.ma
+            type: test#moeb.applicationPackage
+  - name: b_10_244_20_250.ma
+    type: moeb.applicationPackage
   - name: src
     resources: 
