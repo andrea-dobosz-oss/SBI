@@ -13,6 +13,25 @@ resources:
     resources: 
   - name: Schedules
     resources: 
+      - name: UI-schedule.testsuite
+        type: com.ibm.rational.test.lt.schedule
+        version: 11.0.8.0
+        properties: 
+          description: 'Stages:
+
+	users=5; duration=Run Until Finished
+
+User Group 1: Group Size 5.0 users
+
+	Test(s): UI-perf
+
+'
+          name: UI-schedule
+          type: com.ibm.rational.test.common.schedule.Schedule
+          uid: A1F1807D56A75430EC9AB56234313730
+        dependencies: 
+          - path: /Test/Tests/UI-perf.testsuite
+            type: scheduleInvokedTest
   - name: Tests
     resources: 
       - name: UI-login.recdata
@@ -33,7 +52,23 @@ resources:
             type: testRecsession
           - path: /Test/b_10_244_20_250.ma
             type: test#moeb.applicationPackage
+      - name: UI-perf.testsuite
+        type: com.ibm.rational.test.lt.test
+        version: 11.0.8.0
+        properties: 
+          features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
+          type: com.ibm.rational.test.lt.lttest
+          uid: A1F1807D63D88E80EC9AB56234313730
+        dependencies: 
+          - path: /Test/perf-test.recsession
+            type: testRecsession
   - name: b_10_244_20_250.ma
     type: moeb.applicationPackage
+  - name: perf-test.recdata
+  - name: perf-test.recsession
+    type: com.ibm.rational.test.lt.recsession
+    dependencies: 
+      - path: /Test/perf-test.recdata
+        type: recsessionRecdata
   - name: src
     resources: 
